@@ -29,7 +29,8 @@ public class SecurityConfig {
             .csrf(AbstractHttpConfigurer::disable)
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.POST, "/api/v1/users").hasRole("internal")
+                    .requestMatchers("/actuator/health/**").permitAll()
+                    .requestMatchers(HttpMethod.POST, "/api/v1/users").hasRole("internal")
                     .requestMatchers("/api/v1/users/**", "/api/v1/cards/**", "/api/v1/orders/**", "/api/v1/payments/**")
                     .hasAnyRole("user", "admin")
                 

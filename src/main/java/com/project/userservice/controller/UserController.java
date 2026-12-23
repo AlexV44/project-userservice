@@ -48,7 +48,7 @@ public class UserController {
     public ResponseEntity<Page<UserResponse>> searchUsers(
             @RequestParam(required = false) String name,
             @RequestParam(required = false) String surname,
-            @PageableDefault(size = 20, sort = "created_at") Pageable pageable) {
+            @PageableDefault(size = 20, sort = "createdAt") Pageable pageable) {
         Page<UserResponse> usersPage = userService.searchUsers(name, surname, pageable);
         return ResponseEntity.ok(usersPage);
     }

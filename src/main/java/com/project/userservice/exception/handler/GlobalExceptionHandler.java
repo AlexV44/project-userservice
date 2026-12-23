@@ -1,10 +1,12 @@
 package com.project.userservice.exception.handler;
 
 import com.project.userservice.exception.BaseHttpException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -35,6 +37,14 @@ public class GlobalExceptionHandler {
     public ProblemDetail handleAccessDeniedException(AccessDeniedException ex) {
         var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "Access denied: insufficient permissions.");
         problemDetail.setTitle("Forbidden");
+        problemDetail.setProperty("timestamp", Instant.now());
+        return problemDetail;
+    }
+
+    @ExceptionHandler({MethodArgumentNotValidException.class, HttpMessageNotReadableException.class})
+    public ProblemDetail handleBadRequest(Exception ex) {
+        var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Invalid request");
+        problemDetail.setTitle("Validation error");
         problemDetail.setProperty("timestamp", Instant.now());
         return problemDetail;
     }
